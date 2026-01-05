@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishakha ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  height:100%;
+  background:#000;
+  color:#fff;
+  font-family:'Inter',system-ui,sans-serif;
+  overflow:hidden;
+}
+
+/* VIDEO BACKGROUND */
+video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.35);
+  z-index:-3;
+}
+
+/* GRADIENT OVERLAY */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,rgba(255,255,255,.08),transparent 50%),
+    linear-gradient(to bottom,#000,rgba(0,0,0,.6),#000);
+  z-index:-2;
+}
+
+/* PARTICLES */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* CENTER CONTENT */
+.container{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,6vw,4.5rem);
+  letter-spacing:.04em;
+  opacity:0;
+  animation:fadeUp 2s ease forwards;
+}
+
+h1 span{
+  display:block;
+  font-size:1.2rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  margin-bottom:.8rem;
+  opacity:.8;
+}
+
+p{
+  margin-top:1.4rem;
+  font-size:1.1rem;
+  line-height:1.8;
+  max-width:620px;
+  opacity:0;
+  animation:fadeUp 2s ease forwards;
+  animation-delay:1.5s;
+  color:#ddd;
+}
+
+/* FADE UP */
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+  from{opacity:0;transform:translateY(30px)}
+}
+
+/* BALLOONS */
+.balloon{
+  position:absolute;
+  bottom:-20%;
+  width:40px;
+  height:55px;
+  border-radius:50%;
+  opacity:.8;
+  animation:float linear infinite;
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  bottom:-20px;
+  left:50%;
+  width:2px;
+  height:20px;
+  background:rgba(255,255,255,.6);
+}
+@keyframes float{
+  to{transform:translateY(-130vh)}
+}
+
+/* START SCREEN */
+#start{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  letter-spacing:.25em;
+  cursor:pointer;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop playsinline>
+  <source src="https://cdn.coverr.co/videos/coverr-clouds-over-the-city-5400/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<canvas id="particles"></canvas>
+
+<div id="start">TAP TO BEGIN ✨</div>
+
+<div class="container">
+  <div>
+    <h1>
+      <span>Happy Birthday</span>
+      Vishakha
+    </h1>
+    <p>
+      Some moments deserve more than words.  
+      They deserve time, feeling, and a little magic.  
+      Today is one of those moments.
+    </p>
+  </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/10/03/audio_7b31b95f6b.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* MUSIC START */
+const start=document.getElementById("start");
+const music=document.getElementById("music");
+
+start.onclick=()=>{
+  start.style.display="none";
+  music.volume=0.6;
+  music.play();
+};
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+const particles=Array.from({length:120},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*2+0.5,
+  v:Math.random()*0.3+0.1
+}));
+
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,.6)";
+    ctx.fill();
+    p.y-=p.v;
+    if(p.y<0)p.y=canvas.height;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* BALLOONS */
+const colors=["#ff5f7e","#ffd36e","#7ed6ff","#c77dff"];
+for(let i=0;i<16;i++){
+  const b=document.createElement("div");
+  b.className="balloon";
+  b.style.left=Math.random()*100+"%";
+  b.style.background=colors[i%colors.length];
+  b.style.animationDuration=18+Math.random()*15+"s";
+  document.body.appendChild(b);
+}
+
+/* RESIZE */
+onresize=()=>{
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+};
+</script>
+
+</body>
+</html>
